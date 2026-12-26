@@ -1,0 +1,9 @@
+/target/
+/dist/
+*.bak
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

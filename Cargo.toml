@@ -1,0 +1,37 @@
+[package]
+name = "rust-snip"
+version = "0.1.0"
+edition = "2024"
+authors = ["lijian616c-coder"]
+license = "MIT"
+description = "Ultra-lightweight pure-Rust native Windows screenshot tool with dual global hotkeys (quick copy & silent PNG save), multi-monitor 4K DPI support, and 5x pixel magnifier."
+readme = "README.md"
+repository = "https://github.com/lijian616c-coder/rust-snip"
+keywords = ["windows", "screenshot", "win32", "tray", "rust"]
+categories = ["multimedia::images", "os::windows-apis"]
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_DataExchange",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
